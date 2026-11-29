@@ -4,6 +4,7 @@
 enum class EnemyType
 {
 	Slime,
+	ClusterSlime,
 	RushSlime,
 	KingSlime,
 	BulwarkSlime,

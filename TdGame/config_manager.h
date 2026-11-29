@@ -78,6 +78,7 @@ public:
 	TowerTemplate gunner_template;
 
 	EnemyTemplate slime_template;
+	EnemyTemplate cluster_slime_template;
 	EnemyTemplate rush_slime_template;
 	EnemyTemplate king_slime_template;
 	EnemyTemplate bulwark_slime_template;
@@ -159,6 +160,8 @@ public:
 						const std::string str_enemy_type = json_spawn_event_enemy_type->valuestring;
 						if(str_enemy_type == "Slime" || str_enemy_type == "Slim")
 							spawn_event.enemy_type = EnemyType::Slime;
+						else if (str_enemy_type == "ClusterSlime")
+							spawn_event.enemy_type = EnemyType::ClusterSlime;
 						else if (str_enemy_type == "RushSlime")
 							spawn_event.enemy_type = EnemyType::RushSlime;
 						else if (str_enemy_type == "KingSlime" || str_enemy_type == "KingSlim")
@@ -235,6 +238,7 @@ public:
 		parse_tower_template(gunner_template, cJSON_GetObjectItem(json_tower, "gunner"));
 
 		parse_enemy_template(slime_template, cJSON_GetObjectItem(json_enemy, "slime"));
+		parse_enemy_template(cluster_slime_template, cJSON_GetObjectItem(json_enemy, "cluster_slime"));
 		parse_enemy_template(rush_slime_template, cJSON_GetObjectItem(json_enemy, "rush_slime"));
 		parse_enemy_template(king_slime_template, cJSON_GetObjectItem(json_enemy, "king_slime"));
 		parse_enemy_template(bulwark_slime_template, cJSON_GetObjectItem(json_enemy, "bulwark_slime"));

@@ -98,6 +98,9 @@
     <ClInclude Include="slime_enemy.h">
       <Filter>头文件\enemy</Filter>
     </ClInclude>
+    <ClInclude Include="cluster_slime_enemy.h">
+      <Filter>头文件\enemy</Filter>
+    </ClInclude>
     <ClInclude Include="timer.h">
       <Filter>头文件</Filter>
     </ClInclude>

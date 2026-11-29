@@ -150,6 +150,14 @@
 		"rewards":	180,
 		"interval":	6,
 		"spawn_list":	[{
+				"interval":	0.8,
+				"point":	1,
+				"enemy":	"ClusterSlime"
+			}, {
+				"interval":	0.8,
+				"point":	2,
+				"enemy":	"ClusterSlime"
+			}, {
 				"interval":	1,
 				"point":	1,
 				"enemy":	"Skeleton"
@@ -290,6 +298,14 @@
 		"rewards":	280,
 		"interval":	8,
 		"spawn_list":	[{
+				"interval":	0.7,
+				"point":	1,
+				"enemy":	"ClusterSlime"
+			}, {
+				"interval":	0.7,
+				"point":	2,
+				"enemy":	"ClusterSlime"
+			}, {
 				"interval":	0.8,
 				"point":	1,
 				"enemy":	"IronSkeleton"
@@ -406,6 +422,14 @@
 		"rewards":	300,
 		"interval":	8,
 		"spawn_list":	[{
+				"interval":	0.6,
+				"point":	2,
+				"enemy":	"ClusterSlime"
+			}, {
+				"interval":	0.6,
+				"point":	1,
+				"enemy":	"ClusterSlime"
+			}, {
 				"interval":	0.5,
 				"point":	1,
 				"enemy":	"DarkPriest"
@@ -510,6 +534,14 @@
 		"rewards":	420,
 		"interval":	10,
 		"spawn_list":	[{
+				"interval":	0.5,
+				"point":	1,
+				"enemy":	"ClusterSlime"
+			}, {
+				"interval":	0.5,
+				"point":	2,
+				"enemy":	"ClusterSlime"
+			}, {
 				"interval":	0.4,
 				"point":	1,
 				"enemy":	"ShadeGoblin"

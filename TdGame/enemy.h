@@ -26,6 +26,8 @@ public:
 
 		timer_restore_speed.set_one_shot(true);
 		timer_restore_speed.set_on_timeout([&]() { speed = max_speed; });
+
+		anim_current = &anim_down;
 	}
 
 	~Enemy() = default;
@@ -82,7 +84,7 @@ public:
 		point.x = (int)(position.x - size.x / 2);
 		point.y = (int)(position.y - size.y / 2);
 
-		anim_current->on_render(renderer, point);
+		anim_current->on_render(renderer, point, 0, render_scale);
 
 		if (hp < max_hp)
 		{
@@ -123,6 +125,7 @@ public:
 		{
 			hp = 0;
 			is_valid = false;
+			killed = true;
 		}
 
 		is_show_sketch = true;
@@ -198,6 +201,37 @@ public:
 		return !is_valid;
 	}
 
+	bool was_killed() const
+	{
+		return killed;
+	}
+
+	virtual int split_count() const
+	{
+		return 0;
+	}
+
+	const Route* get_route() const
+	{
+		return route;
+	}
+
+	int get_idx_target() const
+	{
+		return idx_target;
+	}
+
+	void resume_route(const Route* route, int idx, const Vector2& position)
+	{
+		this->route = route;
+		this->position = position;
+		idx_target = idx;
+		refresh_position_target();
+		direction = (position_target - position).normalize();
+		velocity.x = direction.x * speed * SIZE_TILE;
+		velocity.y = direction.y * speed * SIZE_TILE;
+	}
+
 	double get_route_process() const
 	{
 		if (route->get_idx_list().size() == 1)
@@ -230,6 +264,7 @@ protected:
 	double recover_range = 0;
 	double recover_intensity;
 	double armor = 0;
+	double render_scale = 1;
 
 	SDL_Color color_hp_fill = { 226, 255, 194, 255 };
 	SDL_Color color_hp_border = { 116, 185, 124, 255 };
@@ -241,6 +276,7 @@ private:
 	Vector2 direction;
 
 	bool is_valid = true;
+	bool killed = false;
 
 	Timer timer_sketch;
 	bool is_show_sketch = false;

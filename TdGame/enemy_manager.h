@@ -6,6 +6,7 @@
 #include"config_manager.h"
 #include"home_manager.h"
 #include"slime_enemy.h"
+#include"cluster_slime_enemy.h"
 #include"rush_slime_enemy.h"
 #include"king_slime_enemy.h"
 #include"bulwark_slime_enemy.h"
@@ -36,6 +37,7 @@ public:
 
 		process_home_collision();
 		process_bullet_collision();
+		release_splits();
 
 		remove_invalid_enemy();
 	}
@@ -57,12 +59,54 @@ public:
 		if(itor == spawner_route_pool.end())
 			return;
 
+		Enemy* enemy = create_enemy(type);
+		if (!enemy)
+			return;
+
+		const Route::IdxList& idx_list = itor->second.get_idx_list();
+		position.x = rect_tile_map.x + idx_list[0].x * SIZE_TILE + SIZE_TILE / 2;
+		position.y = rect_tile_map.y + idx_list[0].y * SIZE_TILE + SIZE_TILE / 2;
+
+		enemy->set_position(position);
+		enemy->set_route(&itor->second);
+
+		enemy_list.push_back(enemy);
+	}
+
+	bool check_cleared()
+	{
+		return enemy_list.empty();
+	}
+
+	EnemyList& get_enemy_list() 
+	{
+		return enemy_list;
+	}
+
+protected:
+	EnemyManager() = default;
+
+	~EnemyManager()
+	{
+		for(Enemy* enemy : enemy_list)
+			delete enemy;
+	}
+
+private:
+	EnemyList enemy_list;
+
+private:
+	Enemy* create_enemy(EnemyType type)
+	{
 		Enemy* enemy = nullptr;
 
 		switch (type)
 		{
 		case EnemyType::Slime:
 			enemy = new SlimeEnemy();
+			break;
+		case EnemyType::ClusterSlime:
+			enemy = new ClusterSlimeEnemy();
 			break;
 		case EnemyType::RushSlime:
 			enemy = new RushSlimeEnemy();
@@ -113,39 +157,47 @@ public:
 			}
 		});
 
-		const Route::IdxList& idx_list = itor->second.get_idx_list();
-		position.x = rect_tile_map.x + idx_list[0].x * SIZE_TILE + SIZE_TILE / 2;
-		position.y = rect_tile_map.y + idx_list[0].y * SIZE_TILE + SIZE_TILE / 2;
-
-		enemy->set_position(position);
-		enemy->set_route(&itor->second);
-
-		enemy_list.push_back(enemy);
+		return enemy;
 	}
 
-	bool check_cleared()
+	void release_splits()
 	{
-		return enemy_list.empty();
+		std::vector<Enemy*> parents;
+		for (Enemy* enemy : enemy_list)
+		{
+			if (enemy->was_killed() && enemy->split_count() > 0)
+				parents.push_back(enemy);
+		}
+
+		for (Enemy* parent : parents)
+		{
+			const Route* route = parent->get_route();
+			if (!route || route->get_idx_list().empty())
+				continue;
+
+			int idx = parent->get_idx_target();
+			const int last = (int)route->get_idx_list().size() - 1;
+			if (idx < 0)
+				idx = 0;
+			if (idx > last)
+				idx = last;
+
+			const Vector2 pos = parent->get_position();
+			const int count = parent->split_count();
+			for (int i = 0; i < count; i++)
+			{
+				Enemy* child = create_enemy(EnemyType::Slime);
+				if (!child)
+					continue;
+
+				const double side = (i % 2 == 0) ? -12.0 : 12.0;
+				const double lift = (i % 2 == 0) ? 8.0 : -8.0;
+				child->resume_route(route, idx, pos + Vector2(side, lift));
+				enemy_list.push_back(child);
+			}
+		}
 	}
 
-	EnemyList& get_enemy_list() 
-	{
-		return enemy_list;
-	}
-
-protected:
-	EnemyManager() = default;
-
-	~EnemyManager()
-	{
-		for(Enemy* enemy : enemy_list)
-			delete enemy;
-	}
-
-private:
-	EnemyList enemy_list;
-
-private:
 	void process_home_collision()
 	{
 		static const SDL_Point& idx_home = ConfigManager:: GetInstance()->map.get_idx_home();

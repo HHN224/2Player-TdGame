@@ -86,12 +86,12 @@ public:
 		timer.on_update(delta);
 	}
 
-	void on_render(SDL_Renderer* renderer, const SDL_Point& pos_dst, double angle = 0) const
+	void on_render(SDL_Renderer* renderer, const SDL_Point& pos_dst, double angle = 0, double scale = 1) const
 	{
 		static SDL_Rect rect_dst;
 
 		rect_dst.y = pos_dst.y, rect_dst.x = pos_dst.x;
-		rect_dst.w = width_frame, rect_dst.h = height_frame;
+		rect_dst.w = (int)(width_frame * scale), rect_dst.h = (int)(height_frame * scale);
 
 		SDL_SetTextureColorMod(texture, tint_r, tint_g, tint_b);
 		SDL_RenderCopyEx(renderer, texture, &rect_src_list[idx_frame], &rect_dst, angle, nullptr, SDL_RendererFlip:: SDL_FLIP_NONE);
