@@ -11,6 +11,7 @@
 #include"king_slime_enemy.h"
 #include"bulwark_slime_enemy.h"
 #include"skeleton_enemy.h"
+#include"regen_skeleton_enemy.h"
 #include"iron_skeleton_enemy.h"
 #include"goblin_enemy.h"
 #include"shade_goblin_enemy.h"
@@ -119,6 +120,9 @@ private:
 			break;
 		case EnemyType::Skeleton:
 			enemy = new SkeletonEnemy();
+			break;
+		case EnemyType::RegenSkeleton:
+			enemy = new RegenSkeletonEnemy();
 			break;
 		case EnemyType::IronSkeleton:
 			enemy = new IronSkeletonEnemy();

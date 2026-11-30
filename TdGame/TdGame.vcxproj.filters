@@ -95,6 +95,9 @@
     <ClInclude Include="skeleton_enemy.h">
       <Filter>头文件\enemy</Filter>
     </ClInclude>
+    <ClInclude Include="regen_skeleton_enemy.h">
+      <Filter>头文件\enemy</Filter>
+    </ClInclude>
     <ClInclude Include="slime_enemy.h">
       <Filter>头文件\enemy</Filter>
     </ClInclude>

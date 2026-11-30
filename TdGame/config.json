@@ -103,6 +103,16 @@
             "recover_range": -1,
             "recover_intensity": 10
         },
+        "regen_skeleton":
+        {
+            "hp": 56,
+            "speed": 1.2,
+            "damage": 2,
+            "reward_ratio": 0.75,
+            "recover_interval": 2,
+            "recover_range": 0,
+            "recover_intensity": 8
+        },
         "iron_skeleton":
         {
             "hp": 150,

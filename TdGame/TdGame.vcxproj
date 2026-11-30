@@ -171,6 +171,7 @@
     <ClInclude Include="panel.h" />
     <ClInclude Include="place_panel.h" />
     <ClInclude Include="player_manager.h" />
+    <ClInclude Include="regen_skeleton_enemy.h" />
     <ClInclude Include="resources_manager.h" />
     <ClInclude Include="route.h" />
     <ClInclude Include="shade_goblin_enemy.h" />

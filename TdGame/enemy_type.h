@@ -9,6 +9,7 @@ enum class EnemyType
 	KingSlime,
 	BulwarkSlime,
 	Skeleton,
+	RegenSkeleton,
 	IronSkeleton,
 	Goblin,
 	ShadeGoblin,

@@ -218,6 +218,14 @@
 		"rewards":	220,
 		"interval":	8,
 		"spawn_list":	[{
+				"interval":	0.7,
+				"point":	1,
+				"enemy":	"RegenSkeleton"
+			}, {
+				"interval":	0.7,
+				"point":	2,
+				"enemy":	"RegenSkeleton"
+			}, {
 				"interval":	0.6,
 				"point":	1,
 				"enemy":	"RushSlime"
@@ -370,6 +378,14 @@
 		"rewards":	240,
 		"interval":	7,
 		"spawn_list":	[{
+				"interval":	0.6,
+				"point":	2,
+				"enemy":	"RegenSkeleton"
+			}, {
+				"interval":	0.6,
+				"point":	1,
+				"enemy":	"RegenSkeleton"
+			}, {
 				"interval":	0.35,
 				"point":	1,
 				"enemy":	"ShadeGoblin"
@@ -482,6 +498,14 @@
 		"rewards":	360,
 		"interval":	9,
 		"spawn_list":	[{
+				"interval":	0.7,
+				"point":	2,
+				"enemy":	"RegenSkeleton"
+			}, {
+				"interval":	0.7,
+				"point":	1,
+				"enemy":	"RegenSkeleton"
+			}, {
 				"interval":	0.8,
 				"point":	1,
 				"enemy":	"BulwarkSlime"
@@ -541,6 +565,14 @@
 				"interval":	0.5,
 				"point":	2,
 				"enemy":	"ClusterSlime"
+			}, {
+				"interval":	0.6,
+				"point":	1,
+				"enemy":	"RegenSkeleton"
+			}, {
+				"interval":	0.6,
+				"point":	2,
+				"enemy":	"RegenSkeleton"
 			}, {
 				"interval":	0.4,
 				"point":	1,
