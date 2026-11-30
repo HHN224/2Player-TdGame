@@ -185,9 +185,11 @@ private:
 
 	Enemy* find_target_enemy()
 	{
-		double process = -1;
 		double view_range = 0;
 		Enemy* enemy_targe = nullptr;
+		bool found = false;
+		double best_process = 0;
+		double best_hp = 0;
 
 		static ConfigManager* instance = ConfigManager::GetInstance();
 
@@ -204,19 +206,33 @@ private:
 			break;
 		}
 
+		const ConfigManager::AimMode aim = instance->aim_mode;
 		EnemyManager::EnemyList& enemy_list = EnemyManager:: GetInstance()->get_enemy_list();
 
 		for (Enemy* enemy : enemy_list)
 		{
-			if ((enemy->get_position() - position).length() <= view_range * SIZE_TILE)
-			{
-				double new_process = enemy->get_route_process();
-				if (new_process > process)
-				{
-					enemy_targe = enemy;
-					process = new_process;
-				}
-			}
+			if (enemy->can_remove())
+				continue;
+			if ((enemy->get_position() - position).length() > view_range * SIZE_TILE)
+				continue;
+
+			const double progress = enemy->get_route_process();
+			const double hp = enemy->get_hp();
+			bool better = !found;
+			if (!better && aim == ConfigManager::AimMode::Last)
+				better = progress < best_process;
+			else if (!better && aim == ConfigManager::AimMode::Strong)
+				better = hp > best_hp || (hp == best_hp && progress > best_process);
+			else if (!better)
+				better = progress > best_process;
+
+			if (!better)
+				continue;
+
+			found = true;
+			enemy_targe = enemy;
+			best_process = progress;
+			best_hp = hp;
 		}
 
 		return enemy_targe;

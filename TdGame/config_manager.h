@@ -66,6 +66,15 @@ public:
 	bool is_game_over = false;
 	bool is_paused = false;
 	std::string map_name;
+
+	enum class AimMode
+	{
+		First,
+		Last,
+		Strong
+	};
+
+	AimMode aim_mode = AimMode::First;
 	double time_scale = 1;
 	SDL_Rect rect_tile_map = { 0 };
 

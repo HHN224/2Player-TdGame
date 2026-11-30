@@ -169,6 +169,14 @@ private:
 			case SDLK_n:
 				WaveManager::GetInstance()->call_next_wave();
 				break;
+			case SDLK_f:
+				if (instance->aim_mode == ConfigManager::AimMode::First)
+					instance->aim_mode = ConfigManager::AimMode::Last;
+				else if (instance->aim_mode == ConfigManager::AimMode::Last)
+					instance->aim_mode = ConfigManager::AimMode::Strong;
+				else
+					instance->aim_mode = ConfigManager::AimMode::First;
+				break;
 			default:
 				break;
 			}

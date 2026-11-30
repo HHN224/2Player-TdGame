@@ -184,6 +184,14 @@ private:
 		if (HomeManager::GetInstance()->get_current_hp_num() < config->num_initial_hp)
 			text += "   R" + std::to_string((int)config->home_repair_cost);
 
+		text += "   ";
+		if (config->aim_mode == ConfigManager::AimMode::Last)
+			text += "殿后";
+		else if (config->aim_mode == ConfigManager::AimMode::Strong)
+			text += "最厚";
+		else
+			text += "最前";
+
 		return text;
 	}
 
