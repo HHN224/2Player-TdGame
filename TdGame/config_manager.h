@@ -95,6 +95,7 @@ public:
 	EnemyTemplate regen_skeleton_template;
 	EnemyTemplate iron_skeleton_template;
 	EnemyTemplate goblin_template;
+	EnemyTemplate enrage_goblin_template;
 	EnemyTemplate shade_goblin_template;
 	EnemyTemplate goblin_priest_template;
 	EnemyTemplate dark_priest_template;
@@ -186,6 +187,8 @@ public:
 							spawn_event.enemy_type = EnemyType::IronSkeleton;
 						else if (str_enemy_type == "Goblin")
 							spawn_event.enemy_type = EnemyType::Goblin;
+						else if (str_enemy_type == "EnrageGoblin")
+							spawn_event.enemy_type = EnemyType::EnrageGoblin;
 						else if (str_enemy_type == "ShadeGoblin")
 							spawn_event.enemy_type = EnemyType::ShadeGoblin;
 						else if (str_enemy_type == "GoblinPriest")
@@ -258,6 +261,7 @@ public:
 		parse_enemy_template(regen_skeleton_template, cJSON_GetObjectItem(json_enemy, "regen_skeleton"));
 		parse_enemy_template(iron_skeleton_template, cJSON_GetObjectItem(json_enemy, "iron_skeleton"));
 		parse_enemy_template(goblin_template, cJSON_GetObjectItem(json_enemy, "goblin"));
+		parse_enemy_template(enrage_goblin_template, cJSON_GetObjectItem(json_enemy, "enrage_goblin"));
 		parse_enemy_template(shade_goblin_template, cJSON_GetObjectItem(json_enemy, "shade_goblin"));
 		parse_enemy_template(goblin_priest_template, cJSON_GetObjectItem(json_enemy, "goblin_priest"));
 		parse_enemy_template(dark_priest_template, cJSON_GetObjectItem(json_enemy, "dark_priest"));

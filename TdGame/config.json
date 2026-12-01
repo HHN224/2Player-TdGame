@@ -134,6 +134,16 @@
             "recover_range": -1,
             "recover_intensity": 10
         },
+        "enrage_goblin":
+        {
+            "hp": 44,
+            "speed": 1.45,
+            "damage": 2,
+            "reward_ratio": 0.55,
+            "recover_interval": 100,
+            "recover_range": -1,
+            "recover_intensity": 0
+        },
         "shade_goblin":
         {
             "hp": 36,

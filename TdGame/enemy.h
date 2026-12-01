@@ -130,6 +130,9 @@ public:
 
 		is_show_sketch = true;
 		timer_sketch.restart();
+
+		if (hp > 0)
+			on_hurt();
 	}
 
 	void slow_down()
@@ -265,6 +268,8 @@ protected:
 	double recover_intensity;
 	double armor = 0;
 	double render_scale = 1;
+
+	virtual void on_hurt() {}
 
 	SDL_Color color_hp_fill = { 226, 255, 194, 255 };
 	SDL_Color color_hp_border = { 116, 185, 124, 255 };

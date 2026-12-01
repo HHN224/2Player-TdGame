@@ -160,6 +160,7 @@
     <ClInclude Include="enemy_type.h" />
     <ClInclude Include="facing.h" />
     <ClInclude Include="goblin_enemy.h" />
+    <ClInclude Include="enrage_goblin_enemy.h" />
     <ClInclude Include="goblin_priest_enemy.h" />
     <ClInclude Include="gunner_tower.h" />
     <ClInclude Include="home_manager.h" />

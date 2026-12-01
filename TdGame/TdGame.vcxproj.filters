@@ -83,6 +83,9 @@
     <ClInclude Include="goblin_enemy.h">
       <Filter>头文件\enemy</Filter>
     </ClInclude>
+    <ClInclude Include="enrage_goblin_enemy.h">
+      <Filter>头文件\enemy</Filter>
+    </ClInclude>
     <ClInclude Include="goblin_priest_enemy.h">
       <Filter>头文件\enemy</Filter>
     </ClInclude>

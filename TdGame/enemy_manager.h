@@ -14,6 +14,7 @@
 #include"regen_skeleton_enemy.h"
 #include"iron_skeleton_enemy.h"
 #include"goblin_enemy.h"
+#include"enrage_goblin_enemy.h"
 #include"shade_goblin_enemy.h"
 #include"goblin_priest_enemy.h"
 #include"dark_priest_enemy.h"
@@ -129,6 +130,9 @@ private:
 			break;
 		case EnemyType::Goblin:
 			enemy = new GoblinEnemy();
+			break;
+		case EnemyType::EnrageGoblin:
+			enemy = new EnrageGoblinEnemy();
 			break;
 		case EnemyType::ShadeGoblin:
 			enemy = new ShadeGoblinEnemy();

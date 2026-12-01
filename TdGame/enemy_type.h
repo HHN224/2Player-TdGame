@@ -12,6 +12,7 @@ enum class EnemyType
 	RegenSkeleton,
 	IronSkeleton,
 	Goblin,
+	EnrageGoblin,
 	ShadeGoblin,
 	GoblinPriest,
 	DarkPriest

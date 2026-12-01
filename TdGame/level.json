@@ -314,6 +314,14 @@
 				"point":	2,
 				"enemy":	"ClusterSlime"
 			}, {
+				"interval":	0.5,
+				"point":	1,
+				"enemy":	"EnrageGoblin"
+			}, {
+				"interval":	0.5,
+				"point":	2,
+				"enemy":	"EnrageGoblin"
+			}, {
 				"interval":	0.8,
 				"point":	1,
 				"enemy":	"IronSkeleton"
@@ -446,6 +454,14 @@
 				"point":	1,
 				"enemy":	"ClusterSlime"
 			}, {
+				"interval":	0.45,
+				"point":	2,
+				"enemy":	"EnrageGoblin"
+			}, {
+				"interval":	0.45,
+				"point":	1,
+				"enemy":	"EnrageGoblin"
+			}, {
 				"interval":	0.5,
 				"point":	1,
 				"enemy":	"DarkPriest"
@@ -505,6 +521,14 @@
 				"interval":	0.7,
 				"point":	1,
 				"enemy":	"RegenSkeleton"
+			}, {
+				"interval":	0.45,
+				"point":	1,
+				"enemy":	"EnrageGoblin"
+			}, {
+				"interval":	0.45,
+				"point":	2,
+				"enemy":	"EnrageGoblin"
 			}, {
 				"interval":	0.8,
 				"point":	1,
@@ -573,6 +597,14 @@
 				"interval":	0.6,
 				"point":	2,
 				"enemy":	"RegenSkeleton"
+			}, {
+				"interval":	0.4,
+				"point":	1,
+				"enemy":	"EnrageGoblin"
+			}, {
+				"interval":	0.4,
+				"point":	2,
+				"enemy":	"EnrageGoblin"
 			}, {
 				"interval":	0.4,
 				"point":	1,
